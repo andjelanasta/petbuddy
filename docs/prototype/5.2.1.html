@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Unos podataka o psu</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 30px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      text-align: center;
+      color: #2f6fed;
+      font-size: 30px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #5d6b8a;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #cfd8ea;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .save-btn {
+      background: #2f6fed;
+      color: white;
+    }
+
+    .cancel-btn {
+      background: #d9deea;
+      color: #1f2a44;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 640px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Moji psi</div>
+  </div>
+
+  <div class="page">
+    <div class="card">
+      <h1>Unos podataka o psu</h1>
+      <p class="subtitle">Prototip za 5.2.1 — vlasnik unosi osnovne podatke o svom psu</p>
+
+      <form>
+        <div class="field">
+          <label for="dog-name">Ime psa</label>
+          <input type="text" id="dog-name" placeholder="Unesite ime psa">
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="breed">Rasa</label>
+            <input type="text" id="breed" placeholder="Unesite rasu psa">
+          </div>
+
+          <div class="field">
+            <label for="age">Starost</label>
+            <input type="number" id="age" placeholder="Unesite starost psa">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="special-needs">Posebne potrebe</label>
+          <textarea id="special-needs" placeholder="Unesite posebne potrebe psa, terapiju, režim ishrane, ponašajne specifičnosti i slično"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="notes">Dodatne napomene</label>
+          <textarea id="notes" placeholder="Unesite dodatne napomene za čuvara"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn cancel-btn">Otkaži</button>
+          <button type="button" class="btn save-btn">Sačuvaj psa</button>
+        </div>
+      </form>
+
+      <div class="note">
+        Ova forma predstavlja ekran na kome vlasnik psa unosi osnovne podatke o ljubimcu.
+        U stvarnoj aplikaciji podaci bi se nakon potvrde sačuvali u bazi i bili dostupni
+        prilikom zakazivanja čuvanja.
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

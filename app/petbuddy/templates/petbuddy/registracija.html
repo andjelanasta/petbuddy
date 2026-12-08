@@ -1,0 +1,32 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ registracija.html — forma za registraciju (SSU 5.1.1).
+{% endcomment %}
+{% block naslov %}Registracija — PetBuddy{% endblock %}
+{% block body_klasa %}pb-auth{% endblock %}
+{% block navigacija %}{% endblock %}
+{% block podnozje %}{% endblock %}
+{% block sadrzaj %}
+<div class="d-flex justify-content-center align-items-center" style="min-height:80vh">
+  <div class="pb-auth-card">
+    <div class="pb-logo">🐾 PetBuddy</div>
+    <p class="pb-subtitle text-center mb-4">Kreirajte nalog i pridružite se zajednici</p>
+    <h4 class="text-center mb-4">Registracija</h4>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for polje in form %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ polje.label }}</label>
+          {{ polje }}
+          {% for err in polje.errors %}<div class="text-danger small mt-1">{{ err }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn btn-pb w-100 py-2">Registruj se</button>
+    </form>
+    <p class="text-center mt-3 mb-0 pb-subtitle">
+      Već imate nalog? <a href="{% url 'prijava' %}">Prijavite se</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

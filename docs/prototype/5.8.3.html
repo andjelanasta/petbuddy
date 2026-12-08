@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Nadzor sistema</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .top-card, .card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+      padding: 24px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #2f6fed;
+    }
+
+    .subtitle {
+      color: #5d6b8a;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      border: 1px solid #dbe7ff;
+      background: #f8fbff;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #5d6b8a;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      font-weight: bold;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: bold;
+      color: #2f6fed;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .status-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .status-item {
+      border: 1px solid #e4edff;
+      background: #fbfdff;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .status-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .status-title {
+      font-size: 15px;
+      font-weight: bold;
+      color: #1f2a44;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .ok {
+      background: #e7f8ee;
+      color: #1f9d55;
+    }
+
+    .warn {
+      background: #fff4d8;
+      color: #a56a00;
+    }
+
+    .critical {
+      background: #fde8e8;
+      color: #d94b4b;
+    }
+
+    .status-text {
+      font-size: 14px;
+      color: #364563;
+      line-height: 1.6;
+    }
+
+    .event-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .event-item {
+      border: 1px solid #dbe7ff;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .event-time {
+      font-size: 12px;
+      color: #5d6b8a;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .event-text {
+      font-size: 14px;
+      color: #364563;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      min-width: 160px;
+    }
+
+    .primary-btn {
+      background: #2f6fed;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: #d9deea;
+      color: #1f2a44;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1000px) {
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Nadzor sistema</div>
+  </div>
+
+  <div class="page">
+    <div class="top-card">
+      <h1>Nadzor sistema</h1>
+      <div class="subtitle">
+        Prototip za 5.8.3 — administrator prati rad sistema i proverava da li aplikacija funkcioniše ispravno.
+      </div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-label">Aktivni korisnici</div>
+          <div class="stat-value">248</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label">Aktivna čuvanja</div>
+          <div class="stat-value">37</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label">Prijave sadržaja</div>
+          <div class="stat-value">6</div>
+        </div>
+
+        <div class="stat-box">
+          <div class="stat-label">Status sistema</div>
+          <div class="stat-value">Stabilan</div>
+        </div>
+      </div>
+
+      <div class="note">
+        Dashboard administratoru daje brzi pregled osnovnih pokazatelja rada sistema i omogućava lakše praćenje stanja aplikacije.
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="card">
+        <h2>Status ključnih delova sistema</h2>
+
+        <div class="status-list">
+          <div class="status-item">
+            <div class="status-top">
+              <div class="status-title">Autentifikacija i prijava korisnika</div>
+              <span class="badge ok">Ispravno radi</span>
+            </div>
+            <div class="status-text">
+              Sistem za prijavu i autentifikaciju trenutno funkcioniše bez registrovanih problema.
+            </div>
+          </div>
+
+          <div class="status-item">
+            <div class="status-top">
+              <div class="status-title">Pretraga čuvara i prikaz profila</div>
+              <span class="badge ok">Ispravno radi</span>
+            </div>
+            <div class="status-text">
+              Funkcionalnosti pretrage, filtriranja i prikaza čuvara dostupne su korisnicima bez smetnji.
+            </div>
+          </div>
+
+          <div class="status-item">
+            <div class="status-top">
+              <div class="status-title">Dnevnik aktivnosti i notifikacije</div>
+              <span class="badge warn">Potrebna provera</span>
+            </div>
+            <div class="status-text">
+              Primećeno je povremeno kašnjenje u prikazu novih aktivnosti u dnevniku i slanju obaveštenja vlasnicima.
+            </div>
+          </div>
+
+          <div class="status-item">
+            <div class="status-top">
+              <div class="status-title">Baza podataka i čuvanje podataka</div>
+              <span class="badge ok">Stabilno</span>
+            </div>
+            <div class="status-text">
+              Podaci o korisnicima, psima i čuvanjima uspešno se čuvaju i učitavaju bez gubitka podataka.
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn secondary-btn">Osveži prikaz</button>
+          <button type="button" class="btn primary-btn">Pregled detalja</button>
+        </div>
+
+        <div class="note">
+          Administrator koristi ovaj pregled kako bi na vreme uočio eventualne probleme i obezbedio pravilno funkcionisanje sistema.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Nedavni sistemski događaji</h2>
+
+        <div class="event-list">
+          <div class="event-item">
+            <div class="event-time">14.04.2026. • 10:35</div>
+            <div class="event-text">Zabeleženo usporenje pri osvežavanju dnevnika aktivnosti.</div>
+          </div>
+
+          <div class="event-item">
+            <div class="event-time">14.04.2026. • 09:10</div>
+            <div class="event-text">Uspešno obrađena nova registracija korisnika i kreiranje naloga.</div>
+          </div>
+
+          <div class="event-item">
+            <div class="event-time">14.04.2026. • 08:40</div>
+            <div class="event-text">Prijavljena 2 nova komentara za moderatorsku obradu.</div>
+          </div>
+
+          <div class="event-item">
+            <div class="event-time">13.04.2026. • 21:20</div>
+            <div class="event-text">Sistem automatski sačuvao nove unose u dnevnik aktivnosti bez grešaka.</div>
+          </div>
+        </div>
+
+        <div class="note">
+          Ovaj deo prikazuje poslednje relevantne događaje i pomaže administratoru da prati promene i potencijalne probleme u sistemu.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

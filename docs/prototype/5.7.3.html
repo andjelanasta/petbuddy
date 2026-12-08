@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Uklanjanje neprimerenih komentara</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 24px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #2f6fed;
+    }
+
+    .subtitle {
+      color: #5d6b8a;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .comment-box {
+      border: 1px solid #dbe7ff;
+      border-radius: 14px;
+      background: #f8fbff;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .comment-author {
+      font-size: 15px;
+      font-weight: bold;
+      color: #1f2a44;
+      margin-bottom: 6px;
+    }
+
+    .comment-date {
+      font-size: 13px;
+      color: #5d6b8a;
+      margin-bottom: 10px;
+    }
+
+    .comment-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #364563;
+    }
+
+    .detail-box {
+      border: 1px solid #e4edff;
+      background: #fbfdff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .detail-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #5d6b8a;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .detail-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #364563;
+    }
+
+    .warning-box {
+      border: 1px solid #ffd4d4;
+      background: #fff5f5;
+      color: #8f2c2c;
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      min-width: 150px;
+    }
+
+    .secondary-btn {
+      background: #d9deea;
+      color: #1f2a44;
+    }
+
+    .danger-btn {
+      background: #d94b4b;
+      color: white;
+    }
+
+    .confirm-btn {
+      background: #b83232;
+      color: white;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Uklanjanje komentara</div>
+  </div>
+
+  <div class="page">
+    <div class="layout">
+
+      <div class="card">
+        <h2>Prijavljeni komentar</h2>
+        <div class="subtitle">
+          Moderator pregleda sadržaj komentara koji je prijavljen kao neprimeren.
+        </div>
+
+        <div class="comment-box">
+          <div class="comment-author">Korisnik: Petar M.</div>
+          <div class="comment-date">Objavljeno: 13.04.2026.</div>
+          <div class="comment-text">
+            Ovaj komentar predstavlja primer sadržaja koji je prijavljen i koji moderator može ukloniti ukoliko proceni da krši pravila korišćenja sistema.
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Razlog prijave</div>
+          <div class="detail-text">Uvredljiv sadržaj</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Prijavio korisnik</div>
+          <div class="detail-text">Ana K.</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Obrazloženje</div>
+          <div class="detail-text">Komentar sadrži uvredljiv ton i neprimeren način komunikacije prema drugim korisnicima.</div>
+        </div>
+
+        <div class="note">
+          Moderator koristi ove informacije kako bi procenio da li komentar treba ukloniti iz sistema.
+        </div>
+      </div>
+
+      <div class="card">
+        <h1>Uklanjanje komentara</h1>
+        <div class="subtitle">
+          Prototip za 5.7.3 — moderator potvrđuje uklanjanje komentara koji krši pravila korišćenja sistema.
+        </div>
+
+        <div class="warning-box">
+          Pažnja: uklanjanjem komentara sadržaj više neće biti vidljiv drugim korisnicima sistema.
+        </div>
+
+        <div class="detail-box" style="margin-top:16px;">
+          <div class="detail-label">Akcija moderatora</div>
+          <div class="detail-text">
+            Moderator može ukloniti prijavljeni komentar ukoliko proceni da on predstavlja neprimeren sadržaj ili krši pravila korišćenja platforme.
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn secondary-btn">Otkaži</button>
+          <button type="button" class="btn danger-btn">Ukloni komentar</button>
+          <button type="button" class="btn confirm-btn">Potvrdi uklanjanje</button>
+        </div>
+
+        <div class="note">
+          Nakon potvrde akcije, sistem uklanja komentar iz javnog prikaza i evidentira da je moderatorska odluka izvršena.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Izmena i brisanje podataka o psu</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      text-align: center;
+      margin: 0 0 10px;
+      color: #2f6fed;
+      font-size: 30px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #5d6b8a;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 24px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      color: #2f6fed;
+      font-size: 22px;
+    }
+
+    .dog-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .dog-item {
+      border: 1px solid #dbe7ff;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .dog-item.active {
+      border: 2px solid #2f6fed;
+      background: #eef4ff;
+    }
+
+    .dog-name {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .dog-meta {
+      font-size: 13px;
+      color: #5d6b8a;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #cfd8ea;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .save-btn {
+      background: #2f6fed;
+      color: white;
+    }
+
+    .cancel-btn {
+      background: #d9deea;
+      color: #1f2a44;
+    }
+
+    .delete-btn {
+      background: #d94b4b;
+      color: white;
+    }
+
+    .confirm-box {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid #ffd4d4;
+      background: #fff5f5;
+      border-radius: 12px;
+    }
+
+    .confirm-title {
+      font-weight: bold;
+      color: #b73232;
+      margin-bottom: 8px;
+    }
+
+    .confirm-text {
+      font-size: 14px;
+      color: #5d6b8a;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Moji psi</div>
+  </div>
+
+  <div class="page">
+    <h1 class="page-title">Izmena i brisanje podataka o psu</h1>
+    <p class="subtitle">Prototip za 5.2.2 — vlasnik bira psa, menja podatke ili pokreće brisanje</p>
+
+    <div class="layout">
+      <div class="card">
+        <h2>Lista pasa</h2>
+
+        <div class="dog-list">
+          <div class="dog-item active">
+            <div class="dog-name">Lena</div>
+            <div class="dog-meta">Nemački kratkodlaki ptičar • 4 godine</div>
+          </div>
+
+          <div class="dog-item">
+            <div class="dog-name">Max</div>
+            <div class="dog-meta">Labrador • 2 godine</div>
+          </div>
+
+          <div class="dog-item">
+            <div class="dog-name">Bela</div>
+            <div class="dog-meta">Maltezer • 6 godina</div>
+          </div>
+        </div>
+
+        <div class="note">
+          Korisnik najpre bira jednog od prethodno unetih pasa, a zatim na desnoj strani može da menja njegove podatke ili da pokrene brisanje.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Podaci o izabranom psu</h2>
+
+        <form>
+          <div class="field">
+            <label for="dog-name">Ime psa</label>
+            <input type="text" id="dog-name" value="Lena">
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="breed">Rasa</label>
+              <input type="text" id="breed" value="Nemački kratkodlaki ptičar">
+            </div>
+
+            <div class="field">
+              <label for="age">Starost</label>
+              <input type="number" id="age" value="4">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="special-needs">Posebne potrebe</label>
+            <textarea id="special-needs">Osetljiv stomak, posebna ishrana i redovna terapija.</textarea>
+          </div>
+
+          <div class="field">
+            <label for="notes">Dodatne napomene</label>
+            <textarea id="notes">Voli duže šetnje i dobro reaguje na druge pse.</textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn cancel-btn">Otkaži izmene</button>
+            <button type="button" class="btn save-btn">Sačuvaj izmene</button>
+            <button type="button" class="btn delete-btn">Obriši psa</button>
+          </div>
+        </form>
+
+        <div class="confirm-box">
+          <div class="confirm-title">Potvrda brisanja</div>
+          <div class="confirm-text">
+            Da li ste sigurni da želite da obrišete podatke o psu? Ova akcija trajno uklanja izabranog psa iz sistema.
+          </div>
+          <div class="actions">
+            <button type="button" class="btn cancel-btn">Otkaži</button>
+            <button type="button" class="btn delete-btn">Potvrdi brisanje</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

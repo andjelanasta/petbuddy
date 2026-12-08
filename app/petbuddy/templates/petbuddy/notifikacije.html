@@ -1,0 +1,22 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ notifikacije.html — pregled notifikacija korisnika.
+{% endcomment %}
+{% block naslov %}Notifikacije — PetBuddy{% endblock %}
+{% block sadrzaj %}
+<h2 class="pb-title mb-4">Notifikacije</h2>
+<div class="pb-card card"><div class="card-body">
+  {% for n in notifikacije %}
+    <div class="d-flex gap-3 border-bottom py-2 {% if not n.procitana %}fw-semibold{% endif %}">
+      <div class="fs-4">🔔</div>
+      <div class="flex-fill">
+        <div>{{ n.poruka }}</div>
+        <span class="pb-subtitle small">{{ n.datum_slanja|date:"d.m.Y. H:i" }}</span>
+      </div>
+    </div>
+  {% empty %}
+    <p class="pb-subtitle mb-0 text-center py-4">Nemate notifikacija.</p>
+  {% endfor %}
+</div></div>
+{% endblock %}

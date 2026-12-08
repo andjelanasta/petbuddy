@@ -1,0 +1,67 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ cuvari.html — lista čuvara sa filtriranjem (SSU 5.3.1–5.3.4).
+ Filteri se primenjuju AJAX-om (bez ponovnog učitavanja strane).
+{% endcomment %}
+{% block naslov %}Čuvari — PetBuddy{% endblock %}
+{% block sadrzaj %}
+<h2 class="pb-title mb-1">Pronađite čuvara</h2>
+<p class="pb-subtitle mb-4">Rezultati se osvežavaju automatski dok menjate filtere.</p>
+
+<div class="row g-4">
+  <!-- Panel za filtriranje -->
+  <div class="col-lg-3">
+    <div class="pb-card card filter-panel"><div class="card-body">
+      <h6 class="pb-title mb-3">Filteri</h6>
+      <form id="forma-filtera" data-url="{% url 'cuvari_ajax' %}">
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Pretraga</label>
+          <input type="text" name="pojam" class="form-control form-control-sm"
+                 placeholder="ime ili grad" value="{{ params.pojam }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Grad</label>
+          <input type="text" name="grad" class="form-control form-control-sm" value="{{ params.grad }}">
+        </div>
+        <div class="mb-3">
+          <label class="form-label small fw-semibold">Opština</label>
+          <input type="text" name="opstina" class="form-control form-control-sm" value="{{ params.opstina }}">
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Cena od</label>
+            <input type="number" name="cena_min" class="form-control form-control-sm" min="0" value="{{ params.cena_min }}">
+          </div>
+          <div class="col-6">
+            <label class="form-label small fw-semibold">Cena do</label>
+            <input type="number" name="cena_max" class="form-control form-control-sm" min="0" value="{{ params.cena_max }}">
+          </div>
+        </div>
+        <div class="form-check mb-2">
+          <input class="form-check-input" type="checkbox" name="dostupan" value="1" id="f-dostupan"
+                 {% if params.dostupan %}checked{% endif %}>
+          <label class="form-check-label small" for="f-dostupan">Samo dostupni</label>
+        </div>
+        <div class="form-check mb-3">
+          <input class="form-check-input" type="checkbox" name="posebne_potrebe" value="1" id="f-pp"
+                 {% if params.posebne_potrebe %}checked{% endif %}>
+          <label class="form-check-label small" for="f-pp">Radi sa posebnim potrebama</label>
+        </div>
+        <button type="button" id="dugme-reset" class="btn btn-pb-outline btn-sm w-100">Poništi filtere</button>
+      </form>
+    </div></div>
+  </div>
+
+  <!-- Rezultati -->
+  <div class="col-lg-9">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <span class="pb-subtitle"><strong id="broj-rezultata">{{ cuvari|length }}</strong> čuvara</span>
+      <span id="indikator-ucitavanja" class="spinner-border spinner-border-sm text-primary d-none"></span>
+    </div>
+    <div id="lista-cuvara">
+      {% include 'petbuddy/_cuvari_lista.html' %}
+    </div>
+  </div>
+</div>
+{% endblock %}

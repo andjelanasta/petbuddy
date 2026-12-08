@@ -1,0 +1,45 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ psi_lista.html — pregled svih pasa vlasnika (SSU 5.2.3).
+{% endcomment %}
+{% block naslov %}Moji psi — PetBuddy{% endblock %}
+{% block sadrzaj %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="pb-title mb-0">Moji psi</h2>
+  <a href="{% url 'pas_dodaj' %}" class="btn btn-pb">+ Dodaj psa</a>
+</div>
+<div class="row g-4">
+  {% for pas in psi %}
+  <div class="col-md-6 col-lg-4">
+    <div class="pb-card card h-100"><div class="card-body">
+      <h5 class="mb-1">🐕 {{ pas.ime }}</h5>
+      <p class="pb-subtitle mb-2">
+        {% if pas.rasa %}{{ pas.rasa }}{% endif %}
+        {% if pas.starost_god %}· {{ pas.starost_god }} god.{% endif %}
+      </p>
+      {% if pas.posebne_potrebe %}
+        <p class="small mb-2"><strong>Posebne potrebe:</strong> {{ pas.posebne_potrebe }}</p>
+      {% endif %}
+      {% if pas.napomena %}<p class="small pb-subtitle">{{ pas.napomena }}</p>{% endif %}
+      <div class="d-flex gap-2 mt-3">
+        <a href="{% url 'pas_izmena' pas.pas_id %}" class="btn btn-pb-outline btn-sm flex-fill">Izmeni</a>
+        <form method="post" action="{% url 'pas_brisanje' pas.pas_id %}"
+              onsubmit="return confirm('Obrisati psa „{{ pas.ime }}“?');" class="flex-fill">
+          {% csrf_token %}
+          <button class="btn btn-outline-danger btn-sm w-100">Obriši</button>
+        </form>
+      </div>
+    </div></div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="pb-card card"><div class="card-body text-center py-5">
+      <div class="fs-1">🐾</div>
+      <p class="pb-subtitle">Još niste dodali nijednog psa.</p>
+      <a href="{% url 'pas_dodaj' %}" class="btn btn-pb">Dodaj prvog psa</a>
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

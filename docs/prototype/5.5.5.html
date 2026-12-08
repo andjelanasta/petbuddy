@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Ažuriranje sadržaja bez ponovnog učitavanja</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .top-card,
+    .timeline-card,
+    .side-card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+      padding: 24px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #2f6fed;
+    }
+
+    .subtitle {
+      color: #5d6b8a;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .success-box {
+      border: 1px solid #cfead8;
+      background: #eefaf2;
+      color: #1f7a45;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      border: 1px solid #dbe7ff;
+      background: #fbfdff;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .timeline-item.new {
+      border: 2px solid #2f6fed;
+      background: #eef4ff;
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .activity-type {
+      font-size: 16px;
+      font-weight: bold;
+      color: #1f2a44;
+    }
+
+    .activity-badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #eef4ff;
+      color: #2f6fed;
+    }
+
+    .activity-time {
+      font-size: 13px;
+      color: #5d6b8a;
+      margin-bottom: 8px;
+    }
+
+    .activity-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #364563;
+    }
+
+    .new-label {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #2f6fed;
+      color: white;
+    }
+
+    .status-box {
+      border: 1px solid #dbe7ff;
+      background: #f8fbff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .status-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #2f6fed;
+      margin-bottom: 8px;
+    }
+
+    .status-text {
+      font-size: 14px;
+      color: #364563;
+      line-height: 1.6;
+    }
+
+    .pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #2f6fed;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Dinamičko ažuriranje sadržaja</div>
+  </div>
+
+  <div class="page">
+    <div class="top-card">
+      <h1>Ažuriranje sadržaja bez ponovnog učitavanja stranice</h1>
+      <div class="subtitle">
+        Prototip za 5.5.5 — nakon novog unosa aktivnosti sistem odmah prikazuje novi zapis u dnevniku,
+        bez ručnog osvežavanja stranice.
+      </div>
+
+      <div class="success-box">
+        Nova aktivnost je upravo dodata u dnevnik. Prikaz aktivnosti je ažuriran automatski,
+        bez ponovnog učitavanja cele stranice.
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="timeline-card">
+        <h2>Dnevnik aktivnosti</h2>
+
+        <div class="timeline">
+          <div class="timeline-item new">
+            <div class="timeline-top">
+              <div class="activity-type">Šetnja</div>
+              <div class="activity-badge">21.04.2026. • 14:30</div>
+            </div>
+            <div class="activity-time">Čuvar: Jelena Petrović</div>
+            <div class="activity-text">
+              Šetnja je trajala oko 40 minuta. Pas je bio miran i raspoložen.
+            </div>
+            <div class="new-label">Novi zapis</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <div class="activity-type">Hranjenje</div>
+              <div class="activity-badge">21.04.2026. • 12:30</div>
+            </div>
+            <div class="activity-time">Čuvar: Jelena Petrović</div>
+            <div class="activity-text">
+              Pas je uredno pojeo obrok prema instrukcijama vlasnika.
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <div class="activity-type">Stanje psa</div>
+              <div class="activity-badge">21.04.2026. • 10:00</div>
+            </div>
+            <div class="activity-time">Čuvar: Jelena Petrović</div>
+            <div class="activity-text">
+              Lena je bila mirna tokom prepodneva i uredno je primila terapiju.
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          Novi zapis se pojavljuje odmah na vrhu dnevnika, bez osvežavanja cele stranice.
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h2>Status ažuriranja</h2>
+
+        <div class="status-box">
+          <div class="status-title">Način osvežavanja</div>
+          <div class="status-text">
+            Sistem koristi asinhrono ažuriranje sadržaja kako bi novi podaci bili prikazani odmah nakon unosa.
+          </div>
+          <div class="pill">AJAX / dinamičko osvežavanje</div>
+        </div>
+
+        <div class="status-box">
+          <div class="status-title">Prednost za korisnika</div>
+          <div class="status-text">
+            Vlasnik vidi novu aktivnost bez ručnog osvežavanja stranice, a čuvar dobija bržu i jednostavniju interakciju sa aplikacijom.
+          </div>
+        </div>
+
+        <div class="note">
+          U stvarnoj aplikaciji ova funkcionalnost bi koristila AJAX ili sličan mehanizam za dinamičko ažuriranje prikaza.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

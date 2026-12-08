@@ -1,0 +1,84 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ kontrolna_tabla.html — pregled prilagođen ulozi korisnika (SSU 5.1.4).
+{% endcomment %}
+{% block naslov %}Kontrolna tabla — PetBuddy{% endblock %}
+{% block sadrzaj %}
+<h2 class="pb-title mb-1">Zdravo, {{ korisnik.ime }}!</h2>
+<p class="pb-subtitle mb-4">Uloga: {{ korisnik.get_uloga_display }}</p>
+
+{% if korisnik.je_vlasnik %}
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <div class="pb-card card"><div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="pb-title mb-0">Moji psi</h5>
+          <a href="{% url 'pas_dodaj' %}" class="btn btn-pb btn-sm">+ Dodaj psa</a>
+        </div>
+        {% for pas in psi %}
+          <div class="d-flex justify-content-between border-bottom py-2">
+            <span>🐕 <strong>{{ pas.ime }}</strong> {% if pas.rasa %}<span class="pb-subtitle">· {{ pas.rasa }}</span>{% endif %}</span>
+            <a href="{% url 'pas_izmena' pas.pas_id %}" class="small">Izmeni</a>
+          </div>
+        {% empty %}
+          <p class="pb-subtitle mb-0">Još niste dodali nijednog psa.</p>
+        {% endfor %}
+      </div></div>
+    </div>
+    <div class="col-lg-6">
+      <div class="pb-card card"><div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="pb-title mb-0">Poslednji zahtevi</h5>
+          <a href="{% url 'zahtevi_poslati' %}" class="small">Svi zahtevi →</a>
+        </div>
+        {% for z in zahtevi %}
+          <div class="d-flex justify-content-between border-bottom py-2">
+            <span>{{ z.pas.ime }} → {{ z.cuvar.pun_naziv }}</span>
+            <span class="pb-badge badge-status-{{ z.status }}">{{ z.get_status_display }}</span>
+          </div>
+        {% empty %}
+          <p class="pb-subtitle mb-0">Nemate poslatih zahteva. <a href="{% url 'cuvari' %}">Pronađite čuvara</a>.</p>
+        {% endfor %}
+      </div></div>
+    </div>
+  </div>
+
+{% elif korisnik.je_cuvar %}
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="pb-card card"><div class="card-body">
+        <h5 class="pb-title mb-3">Zahtevi na čekanju ({{ broj_na_cekanju }})</h5>
+        {% for z in zahtevi %}
+          <div class="d-flex justify-content-between border-bottom py-2">
+            <span>{{ z.vlasnik.pun_naziv }} · pas {{ z.pas.ime }}<br>
+              <span class="pb-subtitle small">{{ z.datum_od }} – {{ z.datum_do }}</span></span>
+          </div>
+        {% empty %}
+          <p class="pb-subtitle mb-0">Nemate novih zahteva.</p>
+        {% endfor %}
+        <a href="{% url 'zahtevi_primljeni' %}" class="btn btn-pb-outline mt-3">Svi primljeni zahtevi</a>
+      </div></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="pb-card card"><div class="card-body">
+        <h5 class="pb-title mb-3">Moj profil čuvara</h5>
+        {% if profil_cuvara and profil_cuvara.grad %}
+          <p class="mb-1">📍 {{ profil_cuvara.grad }}{% if profil_cuvara.opstina %}, {{ profil_cuvara.opstina }}{% endif %}</p>
+          <p class="mb-1">💰 {{ profil_cuvara.cena_po_danu|default:"—" }} RSD/dan</p>
+          <p class="mb-3">{% if profil_cuvara.dostupan %}🟢 Dostupan{% else %}🔴 Nedostupan{% endif %}</p>
+        {% else %}
+          <p class="pb-subtitle">Profil nije popunjen — vlasnici vas neće videti u pretrazi.</p>
+        {% endif %}
+        <a href="{% url 'profil' %}" class="btn btn-pb w-100">Uredi profil</a>
+      </div></div>
+    </div>
+  </div>
+
+{% elif korisnik.je_moderator %}
+  <div class="pb-card card"><div class="card-body">
+    <h5 class="pb-title">Moderacija</h5>
+    <p class="pb-subtitle">Alati za moderaciju sadržaja (deo 5.7) su u nadležnosti kolege iz tima.</p>
+  </div></div>
+{% endif %}
+{% endblock %}

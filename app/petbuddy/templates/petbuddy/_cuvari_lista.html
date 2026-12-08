@@ -1,0 +1,40 @@
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ _cuvari_lista.html — parcijalni šablon (kartice čuvara) koji vraća AJAX poziv.
+{% endcomment %}
+<div class="row g-4">
+  {% for p in cuvari %}
+  <div class="col-md-6 col-xl-4">
+    <div class="pb-card card cuvar-card"><div class="card-body">
+      <div class="d-flex align-items-center gap-3 mb-3">
+        <div class="cuvar-avatar">{{ p.korisnik.ime|first }}</div>
+        <div>
+          <h6 class="mb-0">{{ p.korisnik.pun_naziv }}</h6>
+          <div class="pb-subtitle small">📍 {{ p.grad }}{% if p.opstina %}, {{ p.opstina }}{% endif %}</div>
+        </div>
+      </div>
+      <div class="mb-2">
+        {% if p.prosek %}<span class="zvezde">★</span> {{ p.prosek|floatformat:1 }}
+          <span class="pb-subtitle small">({{ p.br_ocena }})</span>
+        {% else %}<span class="pb-subtitle small">Nema ocena</span>{% endif %}
+      </div>
+      <div class="mb-2">
+        {% if p.cena_po_danu %}<strong>{{ p.cena_po_danu|floatformat:0 }} RSD/dan</strong>{% endif %}
+      </div>
+      <div class="mb-3">
+        {% if p.dostupan %}<span class="badge bg-success-subtle text-success">Dostupan</span>
+        {% else %}<span class="badge bg-secondary-subtle text-secondary">Nedostupan</span>{% endif %}
+        {% if p.posebne_potrebe %}<span class="badge bg-info-subtle text-info">Posebne potrebe</span>{% endif %}
+      </div>
+      <a href="{% url 'cuvar_detalji' p.korisnik.korisnik_id %}" class="btn btn-pb-outline w-100">Detaljnije</a>
+    </div></div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="pb-card card"><div class="card-body text-center py-5">
+      <div class="fs-1">🔍</div>
+      <p class="pb-subtitle mb-0">Nema čuvara koji odgovaraju zadatim filterima.</p>
+    </div></div>
+  </div>
+  {% endfor %}
+</div>

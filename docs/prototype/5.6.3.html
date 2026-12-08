@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Prikaz prosečne ocene i komentara čuvara</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .profile-card, .comments-card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .profile-top {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .avatar-box {
+      background: linear-gradient(135deg, #dfeaff, #bdd3ff);
+      border-radius: 16px;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      font-weight: bold;
+      color: #2f6fed;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #2f6fed;
+    }
+
+    .name {
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #1f2a44;
+    }
+
+    .meta {
+      font-size: 15px;
+      color: #5d6b8a;
+      margin-bottom: 8px;
+    }
+
+    .desc {
+      margin: 16px 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #364563;
+    }
+
+    .rating-summary {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 18px 0;
+      padding: 16px;
+      border: 1px solid #dbe7ff;
+      border-radius: 14px;
+      background: #f8fbff;
+    }
+
+    .rating-number {
+      font-size: 40px;
+      font-weight: bold;
+      color: #2f6fed;
+      line-height: 1;
+    }
+
+    .rating-info {
+      font-size: 14px;
+      color: #5d6b8a;
+      line-height: 1.6;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      font-size: 12px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      color: #48608c;
+      border-radius: 999px;
+      padding: 7px 11px;
+    }
+
+    .subtitle {
+      color: #5d6b8a;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    .comment-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .comment-item {
+      border: 1px solid #dbe7ff;
+      background: #fbfdff;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .comment-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .comment-author {
+      font-weight: bold;
+      color: #1f2a44;
+      font-size: 15px;
+    }
+
+    .comment-date {
+      font-size: 13px;
+      color: #5d6b8a;
+    }
+
+    .comment-rating {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: #2f6fed;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .comment-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #364563;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .profile-top {
+        grid-template-columns: 1fr;
+      }
+
+      .avatar-box {
+        min-height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Profil čuvara</div>
+  </div>
+
+  <div class="page">
+
+    <div class="profile-card">
+      <div class="profile-top">
+        <div class="avatar-box">J</div>
+
+        <div>
+          <h1 class="name">Jelena Petrović</h1>
+          <div class="meta">Voždovac • 1800 RSD / dan</div>
+          <div class="meta">Dostupna svakog dana</div>
+          <div class="meta">6 godina iskustva u čuvanju pasa</div>
+
+          <div class="desc">
+            Iskusna čuvarka pasa sa velikim brojem uspešno realizovanih čuvanja. Posebno iskustvo ima u radu sa starijim psima, terapijom i dodatnom negom.
+          </div>
+
+          <div class="rating-summary">
+            <div class="rating-number">4.9 ★</div>
+            <div class="rating-info">
+              Prosečna ocena čuvara na osnovu 27 ostavljenih ocena i komentara.<br>
+              Ocene i komentari pomažu drugim korisnicima pri izboru čuvara.
+            </div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">Stariji psi</span>
+            <span class="tag">Terapija</span>
+            <span class="tag">Posebna nega</span>
+            <span class="tag">Dnevnik aktivnosti</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comments-card">
+      <h2>Ocene i komentari korisnika</h2>
+      <div class="subtitle">
+        Prototip za 5.6.3 — sistem prikazuje prosečnu ocenu čuvara i komentare koje su ostavili prethodni vlasnici.
+      </div>
+
+      <div class="comment-list">
+        <div class="comment-item">
+          <div class="comment-top">
+            <div class="comment-author">Milica R.</div>
+            <div class="comment-date">23.04.2026.</div>
+          </div>
+          <div class="comment-rating">5 ★</div>
+          <div class="comment-text">
+            Veoma sam zadovoljna uslugom. Dobijala sam redovne informacije i moj pas je bio miran i srećan nakon čuvanja.
+          </div>
+        </div>
+
+        <div class="comment-item">
+          <div class="comment-top">
+            <div class="comment-author">Ivan S.</div>
+            <div class="comment-date">19.04.2026.</div>
+          </div>
+          <div class="comment-rating">5 ★</div>
+          <div class="comment-text">
+            Odlično iskustvo. Posebno mi je značilo što čuvar ima iskustva sa terapijom i dodatnom negom.
+          </div>
+        </div>
+
+        <div class="comment-item">
+          <div class="comment-top">
+            <div class="comment-author">Sara T.</div>
+            <div class="comment-date">16.04.2026.</div>
+          </div>
+          <div class="comment-rating">4.8 ★</div>
+          <div class="comment-text">
+            Komunikacija je bila sjajna, a čuvar je bio veoma pažljiv prema mom psu tokom celog perioda čuvanja.
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        Sistem sabira pojedinačne ocene, računa prosečnu ocenu čuvara i prikazuje komentare kao deo njegovog javnog profila.
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
+

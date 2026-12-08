@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Prijava neprimerenog sadržaja</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 1040px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 24px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #2f6fed;
+    }
+
+    .subtitle {
+      color: #5d6b8a;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .content-box {
+      border: 1px solid #dbe7ff;
+      border-radius: 14px;
+      background: #f8fbff;
+      padding: 16px;
+    }
+
+    .content-author {
+      font-size: 15px;
+      font-weight: bold;
+      color: #1f2a44;
+      margin-bottom: 6px;
+    }
+
+    .content-date {
+      font-size: 13px;
+      color: #5d6b8a;
+      margin-bottom: 10px;
+    }
+
+    .content-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #364563;
+      margin-bottom: 14px;
+    }
+
+    .report-btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: #d94b4b;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #cfd8ea;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      min-width: 150px;
+    }
+
+    .primary-btn {
+      background: #2f6fed;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: #d9deea;
+      color: #1f2a44;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Prijava sadržaja</div>
+  </div>
+
+  <div class="page">
+    <div class="layout">
+
+      <div class="card">
+        <h2>Sadržaj koji se prijavljuje</h2>
+        <div class="subtitle">
+          Korisnik prijavljuje komentar koji smatra neprimerenim.
+        </div>
+
+        <div class="content-box">
+          <div class="content-author">Korisnik: Petar M.</div>
+          <div class="content-date">Objavljeno: 13.04.2026.</div>
+          <div class="content-text">
+            Ovaj komentar predstavlja primer sadržaja koji korisnik smatra neprimerenim i želi da prijavi moderatoru.
+          </div>
+          <button class="report-btn" type="button">Prijavi sadržaj</button>
+        </div>
+
+        <div class="note">
+          Sistem treba jasno da identifikuje koji sadržaj je prijavljen kako bi moderator kasnije mogao da ga pregleda.
+        </div>
+      </div>
+
+      <div class="card">
+        <h1>Forma za prijavu sadržaja</h1>
+        <div class="subtitle">
+          Prototip za 5.7.1 — korisnik bira razlog prijave i po potrebi dodaje obrazloženje.
+        </div>
+
+        <form>
+          <div class="field">
+            <label for="reason">Razlog prijave</label>
+            <select id="reason">
+              <option>Uvredljiv sadržaj</option>
+              <option>Neprimeren govor</option>
+              <option>Lažne informacije</option>
+              <option>Spam / neželjeni sadržaj</option>
+              <option>Drugo</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="details">Dodatno obrazloženje</label>
+            <textarea id="details" placeholder="Opišite zašto smatrate da je sadržaj neprimeren.">Komentar sadrži uvredljiv ton i nije u skladu sa pravilima komunikacije na platformi.</textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn secondary-btn">Otkaži</button>
+            <button type="button" class="btn primary-btn">Pošalji prijavu</button>
+          </div>
+        </form>
+
+        <div class="note">
+          Nakon slanja prijave, sistem evidentira prijavu i prosleđuje je moderatoru na pregled.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

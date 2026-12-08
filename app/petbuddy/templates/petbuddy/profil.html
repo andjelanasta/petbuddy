@@ -1,0 +1,52 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ profil.html — izmena korisničkog profila i (za čuvara) profila čuvara (SSU 5.1.3).
+{% endcomment %}
+{% block naslov %}Moj profil — PetBuddy{% endblock %}
+{% block sadrzaj %}
+<h2 class="pb-title mb-4">Moj profil</h2>
+<form method="post" novalidate>
+  {% csrf_token %}
+  <div class="pb-card card mb-4"><div class="card-body">
+    <h5 class="pb-title mb-3">Osnovni podaci</h5>
+    <div class="row">
+      {% for polje in korisnik_form %}
+        <div class="col-md-6 mb-3">
+          <label class="form-label fw-semibold">{{ polje.label }}</label>
+          {{ polje }}
+          {% for e in polje.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      <div class="col-md-6 mb-3">
+        <label class="form-label fw-semibold">Email (prijava)</label>
+        <input type="email" class="form-control" value="{{ korisnik.email }}" disabled>
+      </div>
+    </div>
+  </div></div>
+
+  {% if cuvar_form %}
+  <div class="pb-card card mb-4"><div class="card-body">
+    <h5 class="pb-title mb-1">Profil čuvara</h5>
+    <p class="pb-subtitle mb-3">Ovi podaci se prikazuju vlasnicima u pretrazi čuvara.</p>
+    <div class="row">
+      {% for polje in cuvar_form %}
+        <div class="{% if polje.name == 'opis' %}col-12{% else %}col-md-6{% endif %} mb-3">
+          {% if polje.field.widget.input_type == 'checkbox' %}
+            <div class="form-check mt-4">
+              {{ polje }}<label class="form-check-label ms-2">{{ polje.label }}</label>
+            </div>
+          {% else %}
+            <label class="form-label fw-semibold">{{ polje.label }}</label>
+            {{ polje }}
+          {% endif %}
+          {% for e in polje.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </div></div>
+  {% endif %}
+
+  <button type="submit" class="btn btn-pb px-4 py-2">Sačuvaj izmene</button>
+</form>
+{% endblock %}

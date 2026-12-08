@@ -1,0 +1,35 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ zahtev_novi.html — slanje zahteva za čuvanje izabranom čuvaru (SSU 5.4.1).
+{% endcomment %}
+{% block naslov %}Novi zahtev — PetBuddy{% endblock %}
+{% block sadrzaj %}
+<h2 class="pb-title mb-4">Zahtev za čuvanje</h2>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="pb-card card"><div class="card-body text-center">
+      <div class="cuvar-avatar mx-auto mb-2">{{ cuvar.ime|first }}</div>
+      <h5>{{ cuvar.pun_naziv }}</h5>
+      <p class="pb-subtitle">📍 {{ profil.grad }}</p>
+      {% if profil.cena_po_danu %}<p><strong>{{ profil.cena_po_danu|floatformat:0 }} RSD/dan</strong></p>{% endif %}
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <div class="pb-card card"><div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for polje in form %}
+          <div class="mb-3">
+            <label class="form-label fw-semibold">{{ polje.label }}</label>
+            {{ polje }}
+            {% for e in polje.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-pb px-4">Pošalji zahtev</button>
+        <a href="{% url 'cuvar_detalji' cuvar.korisnik_id %}" class="btn btn-pb-outline">Otkaži</a>
+      </form>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

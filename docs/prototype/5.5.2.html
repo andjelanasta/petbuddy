@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Beleženje aktivnosti psa</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 24px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #2f6fed;
+    }
+
+    .subtitle {
+      color: #5d6b8a;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .dog-box {
+      border: 1px solid #dbe7ff;
+      border-radius: 14px;
+      background: #f8fbff;
+      padding: 16px;
+    }
+
+    .avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dfeaff, #bdd3ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #2f6fed;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .dog-name {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-size: 14px;
+      color: #5d6b8a;
+      margin-bottom: 6px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border: 1px solid #cfd8ea;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .activity-options {
+      display: grid;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .activity-item {
+      border: 1px solid #dbe7ff;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .activity-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: #1f2a44;
+    }
+
+    .activity-item span {
+      font-size: 13px;
+      color: #5d6b8a;
+      line-height: 1.5;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      min-width: 150px;
+    }
+
+    .primary-btn {
+      background: #2f6fed;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: #d9deea;
+      color: #1f2a44;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Dnevnik aktivnosti</div>
+  </div>
+
+  <div class="page">
+    <div class="layout">
+
+      <div class="card">
+        <h2>Pas na čuvanju</h2>
+        <div class="subtitle">
+          Čuvar beleži aktivnosti za aktivno čuvanje izabranog psa.
+        </div>
+
+        <div class="dog-box">
+          <div class="avatar">L</div>
+          <div class="dog-name">Lena</div>
+          <div class="meta">Vlasnik: Milica R.</div>
+          <div class="meta">Period čuvanja: 20.04.2026. – 23.04.2026.</div>
+          <div class="meta">Status: Aktivno čuvanje</div>
+        </div>
+
+        <div class="note">
+          Sistem omogućava čuvaru da evidentira različite tipove aktivnosti, kao što su šetnja, hranjenje i stanje psa.
+        </div>
+      </div>
+
+      <div class="card">
+        <h1>Beleženje aktivnosti psa</h1>
+        <div class="subtitle">
+          Prototip za 5.5.2 — čuvar bira tip aktivnosti i dodaje opis ili napomenu za dnevnik aktivnosti.
+        </div>
+
+        <div class="field">
+          <label>Primeri aktivnosti koje se beleže</label>
+          <div class="activity-options">
+            <div class="activity-item">
+              <strong>Šetnja</strong>
+              <span>Evidentira trajanje šetnje, ponašanje psa i eventualne dodatne napomene.</span>
+            </div>
+            <div class="activity-item">
+              <strong>Hranjenje</strong>
+              <span>Beleži vreme obroka, količinu hrane i eventualne reakcije psa.</span>
+            </div>
+            <div class="activity-item">
+              <strong>Stanje psa</strong>
+              <span>Unosi informacije o raspoloženju, energiji, zdravstvenom stanju ili terapiji.</span>
+            </div>
+          </div>
+        </div>
+
+        <form>
+          <div class="field">
+            <label for="activity-type">Tip aktivnosti</label>
+            <select id="activity-type">
+              <option>Šetnja</option>
+              <option>Hranjenje</option>
+              <option>Stanje psa</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="activity-date">Datum</label>
+              <input type="date" id="activity-date" value="2026-04-21">
+            </div>
+
+            <div class="field">
+              <label for="activity-time">Vreme</label>
+              <input type="time" id="activity-time" value="15:10">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="activity-note">Napomena / opis aktivnosti</label>
+            <textarea id="activity-note">Šetnja je trajala 40 minuta. Pas je bio raspoložen i miran, bez znakova umora.</textarea>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn secondary-btn">Otkaži</button>
+            <button type="button" class="btn primary-btn">Sačuvaj zapis</button>
+          </div>
+        </form>
+
+        <div class="note">
+          Sačuvani zapis ulazi u dnevnik aktivnosti i koristi se za kasniji pregled i obaveštavanje vlasnika.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

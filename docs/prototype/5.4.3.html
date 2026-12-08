@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Prihvatanje ili odbijanje zahteva</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 980px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 26px;
+      margin-bottom: 22px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #2f6fed;
+    }
+
+    .subtitle {
+      color: #5d6b8a;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+      background: #fff4d8;
+      color: #a56a00;
+      margin-bottom: 18px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .detail-box {
+      border: 1px solid #e4edff;
+      background: #fbfdff;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .detail-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #5d6b8a;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .detail-value {
+      font-size: 15px;
+      color: #1f2a44;
+      line-height: 1.5;
+    }
+
+    .notes-box {
+      border: 1px solid #e4edff;
+      background: #fbfdff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .notes-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #2f6fed;
+      margin-bottom: 8px;
+    }
+
+    .notes-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #364563;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      min-width: 170px;
+    }
+
+    .accept-btn {
+      background: #1f9d55;
+      color: white;
+    }
+
+    .reject-btn {
+      background: #d94b4b;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: #d9deea;
+      color: #1f2a44;
+    }
+
+    .result-box {
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      border: 1px solid #dbe7ff;
+      background: #f7faff;
+      color: #48608c;
+    }
+
+    .result-box strong {
+      color: #1f2a44;
+    }
+
+    @media (max-width: 640px) {
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Obrada zahteva</div>
+  </div>
+
+  <div class="page">
+
+    <div class="card">
+      <h1>Prihvatanje ili odbijanje zahteva</h1>
+      <div class="subtitle">
+        Prototip za 5.4.3 — čuvar pregleda detalje zahteva i donosi odluku da li će zahtev prihvatiti ili odbiti.
+      </div>
+
+      <div class="status-badge">Status: Na čekanju</div>
+
+      <div class="details-grid">
+        <div class="detail-box">
+          <div class="detail-label">Vlasnik</div>
+          <div class="detail-value">Milica R.</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Pas</div>
+          <div class="detail-value">Lena</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Period čuvanja</div>
+          <div class="detail-value">20.04.2026. – 23.04.2026.</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Vreme</div>
+          <div class="detail-value">Dovođenje 09:00 • Preuzimanje 18:00</div>
+        </div>
+      </div>
+
+      <div class="notes-box">
+        <div class="notes-title">Dodatne napomene vlasnika</div>
+        <div class="notes-text">
+          Pas ima osetljiv stomak i potrebno je da dobije terapiju svako veče. Hrana je unapred pripremljena, a vlasnik očekuje redovna obaveštenja tokom čuvanja.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn secondary-btn">Nazad</button>
+        <button type="button" class="btn reject-btn">Odbij zahtev</button>
+        <button type="button" class="btn accept-btn">Prihvati zahtev</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Rezultat odluke</h2>
+      <div class="result-box">
+        <strong>Primer 1:</strong> Ako čuvar prihvati zahtev, sistem menja status zahteva u „Prihvaćen“ i obaveštava vlasnika o uspešnom prihvatanju.<br><br>
+        <strong>Primer 2:</strong> Ako čuvar odbije zahtev, sistem menja status zahteva u „Odbijen“ i obaveštava vlasnika da zahtev nije prihvaćen.
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

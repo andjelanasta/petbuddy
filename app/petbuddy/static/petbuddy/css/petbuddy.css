@@ -1,0 +1,128 @@
+/* =============================================================================
+   PetBuddy — SI3PSI, Tim A² Autor: Nastasijević Anđela, 2021/0599
+   petbuddy.css — vizuelni stil aplikacije usklađen sa prototipom (Faza 2).
+   Boje: primarna #2f6fed, pozadina #f4f8ff, tekst #1f2a44, prigušeno #5d6b8a.
+   ============================================================================= */
+
+:root {
+  --pb-primary: #2f6fed;
+  --pb-primary-dark: #2559c9;
+  --pb-bg: #f4f8ff;
+  --pb-bg-grad-1: #f4f8ff;
+  --pb-bg-grad-2: #e8f0ff;
+  --pb-text: #1f2a44;
+  --pb-muted: #5d6b8a;
+  --pb-border: #cfd8ea;
+  --pb-radius: 18px;
+  --pb-shadow: 0 10px 28px rgba(31, 42, 68, 0.12);
+}
+
+body {
+  font-family: Arial, "Segoe UI", sans-serif;
+  background: var(--pb-bg);
+  color: var(--pb-text);
+  min-height: 100vh;
+}
+
+/* Stranice bez navigacije (prijava/registracija) dobijaju gradijent. */
+body.pb-auth {
+  background: linear-gradient(135deg, var(--pb-bg-grad-1), var(--pb-bg-grad-2));
+}
+
+a { color: var(--pb-primary); }
+a:hover { color: var(--pb-primary-dark); }
+
+/* ------------------------------------------------------------- Navigacija */
+.navbar.pb-nav {
+  background: var(--pb-primary);
+  box-shadow: 0 2px 12px rgba(31, 42, 68, 0.15);
+}
+.navbar.pb-nav .navbar-brand,
+.navbar.pb-nav .nav-link {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+.navbar.pb-nav .navbar-brand { font-size: 22px; font-weight: 700; }
+.navbar.pb-nav .nav-link:hover { opacity: 0.85; }
+.navbar.pb-nav .nav-link.active { text-decoration: underline; }
+
+/* ----------------------------------------------------------------- Kartice */
+.pb-card {
+  background: #ffffff;
+  border: none;
+  border-radius: var(--pb-radius);
+  box-shadow: var(--pb-shadow);
+}
+.pb-card .card-body { padding: 24px; }
+
+.pb-title { color: var(--pb-primary); font-weight: 700; }
+.pb-subtitle { color: var(--pb-muted); font-size: 14px; }
+
+/* ------------------------------------------------------------------ Dugmad */
+.btn-pb {
+  background: var(--pb-primary);
+  border-color: var(--pb-primary);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-pb:hover { background: var(--pb-primary-dark); border-color: var(--pb-primary-dark); color: #fff; }
+.btn-pb-outline {
+  border: 1px solid var(--pb-primary);
+  color: var(--pb-primary);
+  background: #fff;
+  font-weight: 600;
+}
+.btn-pb-outline:hover { background: var(--pb-primary); color: #fff; }
+
+/* -------------------------------------------------------------- Auth kartica */
+.pb-auth-card {
+  width: 100%;
+  max-width: 460px;
+  background: #fff;
+  border-radius: var(--pb-radius);
+  box-shadow: 0 12px 35px rgba(31, 42, 68, 0.15);
+  padding: 32px;
+}
+.pb-logo {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--pb-primary);
+  margin-bottom: 4px;
+}
+
+/* --------------------------------------------------------- Kartica čuvara */
+.cuvar-card { transition: transform .15s ease, box-shadow .15s ease; height: 100%; }
+.cuvar-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(31,42,68,.18); }
+.cuvar-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--pb-primary); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 700; flex-shrink: 0;
+}
+.zvezde { color: #f5b301; letter-spacing: 2px; }
+
+/* --------------------------------------------------------------- Bedževi */
+.badge-status-na_cekanju { background: #fff3cd; color: #8a6d00; }
+.badge-status-prihvacen  { background: #d1e7dd; color: #0f5132; }
+.badge-status-odbijen    { background: #f8d7da; color: #842029; }
+.pb-badge {
+  padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  display: inline-block;
+}
+
+/* ------------------------------------------------------------------ Ostalo */
+.pb-hero {
+  background: linear-gradient(135deg, var(--pb-primary), #4b86ff);
+  color: #fff;
+  border-radius: var(--pb-radius);
+  padding: 48px 40px;
+}
+.pb-hero h1 { font-weight: 800; }
+.filter-panel { position: sticky; top: 16px; }
+.notif-dot {
+  position: absolute; top: 6px; right: 4px;
+  background: #ff4757; color: #fff; border-radius: 999px;
+  font-size: 10px; padding: 1px 6px; font-weight: 700;
+}
+footer.pb-footer { color: var(--pb-muted); font-size: 13px; padding: 24px 0; }

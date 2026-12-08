@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Pregled prijava moderatora</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .page-title {
+      text-align: center;
+      margin: 0 0 10px;
+      color: #2f6fed;
+      font-size: 30px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #5d6b8a;
+      margin-bottom: 28px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 24px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      margin-bottom: 18px;
+      color: #2f6fed;
+      font-size: 22px;
+    }
+
+    .report-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .report-item {
+      border: 1px solid #dbe7ff;
+      background: #f8fbff;
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .report-item.active {
+      border: 2px solid #2f6fed;
+      background: #eef4ff;
+    }
+
+    .report-title {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #1f2a44;
+    }
+
+    .report-meta {
+      font-size: 13px;
+      color: #5d6b8a;
+      margin-bottom: 4px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #fff4d8;
+      color: #a56a00;
+    }
+
+    .detail-box {
+      border: 1px solid #e4edff;
+      background: #fbfdff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .detail-label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #5d6b8a;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .detail-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #364563;
+    }
+
+    .content-preview {
+      border: 1px solid #dbe7ff;
+      background: #f8fbff;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      min-width: 150px;
+    }
+
+    .secondary-btn {
+      background: #d9deea;
+      color: #1f2a44;
+    }
+
+    .primary-btn {
+      background: #2f6fed;
+      color: white;
+    }
+
+    .danger-btn {
+      background: #d94b4b;
+      color: white;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 920px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Pregled prijava</div>
+  </div>
+
+  <div class="page">
+    <h1 class="page-title">Pregled prijava moderatora</h1>
+    <p class="subtitle">Prototip za 5.7.2 — moderator pregleda listu prijavljenog sadržaja i detalje pojedinačne prijave.</p>
+
+    <div class="layout">
+      <div class="card">
+        <h2>Lista prijava</h2>
+
+        <div class="report-list">
+          <div class="report-item active">
+            <div class="report-title">Prijava komentara korisnika Petar M.</div>
+            <div class="report-meta">Razlog: Uvredljiv sadržaj</div>
+            <div class="report-meta">Prijavio: Ana K. • 14.04.2026.</div>
+            <span class="badge">Na čekanju</span>
+          </div>
+
+          <div class="report-item">
+            <div class="report-title">Prijava komentara korisnika Luka S.</div>
+            <div class="report-meta">Razlog: Spam / neželjeni sadržaj</div>
+            <div class="report-meta">Prijavio: Milica R. • 13.04.2026.</div>
+            <span class="badge">Na čekanju</span>
+          </div>
+
+          <div class="report-item">
+            <div class="report-title">Prijava ocene korisnika Nenad T.</div>
+            <div class="report-meta">Razlog: Lažne informacije</div>
+            <div class="report-meta">Prijavio: Ivan S. • 12.04.2026.</div>
+            <span class="badge">Na čekanju</span>
+          </div>
+        </div>
+
+        <div class="note">
+          Moderator vidi sve prijave na jednom mestu i bira jednu prijavu iz liste kako bi pregledao detalje i odlučio o daljoj obradi.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Detalji prijave</h2>
+
+        <div class="detail-box">
+          <div class="detail-label">Prijavljeni sadržaj</div>
+          <div class="detail-text">Komentar korisnika Petar M. na profilu čuvara</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Razlog prijave</div>
+          <div class="detail-text">Uvredljiv sadržaj</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Prijavio korisnik</div>
+          <div class="detail-text">Ana K.</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Obrazloženje prijave</div>
+          <div class="detail-text">Komentar sadrži uvredljiv ton i neprimeren način obraćanja drugim korisnicima platforme.</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="detail-label">Pregled sadržaja</div>
+          <div class="content-preview">
+            Ovaj komentar predstavlja primer prijavljenog sadržaja koji moderator može da pregleda pre donošenja odluke.
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn secondary-btn">Nazad na listu</button>
+          <button type="button" class="btn primary-btn">Označi kao pregledano</button>
+          <button type="button" class="btn danger-btn">Pređi na uklanjanje</button>
+        </div>
+
+        <div class="note">
+          Nakon pregleda prijave, moderator može odlučiti da li će prijavljeni sadržaj ostati u sistemu ili biti uklonjen.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

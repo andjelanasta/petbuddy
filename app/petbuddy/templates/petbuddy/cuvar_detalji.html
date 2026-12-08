@@ -1,0 +1,57 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ cuvar_detalji.html — detaljan profil čuvara sa ocenama (SSU 5.3.5).
+{% endcomment %}
+{% block naslov %}{{ cuvar.pun_naziv }} — PetBuddy{% endblock %}
+{% block sadrzaj %}
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="pb-card card"><div class="card-body text-center">
+      <div class="cuvar-avatar mx-auto mb-3" style="width:88px;height:88px;font-size:36px">{{ cuvar.ime|first }}</div>
+      <h4 class="mb-1">{{ cuvar.pun_naziv }}</h4>
+      <p class="pb-subtitle">📍 {{ profil.grad }}{% if profil.opstina %}, {{ profil.opstina }}{% endif %}</p>
+      <div class="mb-3">
+        {% if profil.prosecna_ocena %}
+          <span class="zvezde fs-5">★</span> <strong>{{ profil.prosecna_ocena }}</strong>/5
+          <span class="pb-subtitle">({{ profil.broj_ocena }} ocena)</span>
+        {% else %}<span class="pb-subtitle">Još nema ocena</span>{% endif %}
+      </div>
+      <ul class="list-unstyled text-start">
+        <li class="mb-1">💰 <strong>{{ profil.cena_po_danu|default:"—" }}</strong> RSD/dan</li>
+        <li class="mb-1">🎓 Iskustvo: {{ profil.iskustvo_god|default:"—" }} god.</li>
+        <li class="mb-1">{% if profil.dostupan %}🟢 Dostupan{% else %}🔴 Trenutno nedostupan{% endif %}</li>
+        {% if profil.posebne_potrebe %}<li>♿ Radi sa psima sa posebnim potrebama</li>{% endif %}
+      </ul>
+      {% if user.is_authenticated and korisnik.je_vlasnik %}
+        <a href="{% url 'zahtev_novi' cuvar.korisnik_id %}" class="btn btn-pb w-100 mt-2">Pošalji zahtev</a>
+      {% elif not user.is_authenticated %}
+        <a href="{% url 'prijava' %}" class="btn btn-pb w-100 mt-2">Prijavite se da pošaljete zahtev</a>
+      {% endif %}
+    </div></div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="pb-card card mb-4"><div class="card-body">
+      <h5 class="pb-title mb-2">O čuvaru</h5>
+      <p class="mb-0">{{ profil.opis|default:"Čuvar još nije dodao opis."|linebreaksbr }}</p>
+    </div></div>
+
+    <div class="pb-card card"><div class="card-body">
+      <h5 class="pb-title mb-3">Ocene i komentari ({{ ocene|length }})</h5>
+      {% for o in ocene %}
+        <div class="border-bottom pb-2 mb-2">
+          <div class="d-flex justify-content-between">
+            <strong>{{ o.vlasnik.pun_naziv }}</strong>
+            <span class="zvezde">{% for _ in "12345"|make_list %}{% if forloop.counter <= o.ocena %}★{% else %}☆{% endif %}{% endfor %}</span>
+          </div>
+          {% if o.komentar %}<p class="mb-1">{{ o.komentar }}</p>{% endif %}
+          <span class="pb-subtitle small">{{ o.datum_kreiranja|date:"d.m.Y." }}</span>
+        </div>
+      {% empty %}
+        <p class="pb-subtitle mb-0">Ovaj čuvar još nema ocena.</p>
+      {% endfor %}
+    </div></div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Detaljan profil čuvara</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .profile-top {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 24px;
+      padding: 28px;
+      border-bottom: 1px solid #e7eefc;
+    }
+
+    .avatar-box {
+      background: linear-gradient(135deg, #dfeaff, #bdd3ff);
+      border-radius: 16px;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      font-weight: bold;
+      color: #2f6fed;
+    }
+
+    .name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .name {
+      font-size: 30px;
+      font-weight: bold;
+      color: #1f2a44;
+    }
+
+    .rating {
+      background: #eef4ff;
+      color: #2f6fed;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .meta {
+      font-size: 15px;
+      color: #5d6b8a;
+      margin-bottom: 8px;
+    }
+
+    .bio {
+      margin: 18px 0;
+      line-height: 1.6;
+      color: #364563;
+      font-size: 15px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .tag {
+      font-size: 12px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      color: #48608c;
+      border-radius: 999px;
+      padding: 7px 11px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      background: #2f6fed;
+      color: white;
+    }
+
+    .secondary-btn {
+      background: #edf3ff;
+      color: #2f6fed;
+    }
+
+    .sections {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding: 28px;
+    }
+
+    .section-card {
+      background: #fbfdff;
+      border: 1px solid #e4edff;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .section-card h2 {
+      margin-top: 0;
+      color: #2f6fed;
+      font-size: 21px;
+      margin-bottom: 16px;
+    }
+
+    .item {
+      margin-bottom: 10px;
+      line-height: 1.5;
+      color: #364563;
+      font-size: 14px;
+    }
+
+    .item strong {
+      color: #1f2a44;
+    }
+
+    .review {
+      padding: 12px 0;
+      border-bottom: 1px solid #e7eefc;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #364563;
+    }
+
+    .review:last-child {
+      border-bottom: none;
+    }
+
+    .review-title {
+      font-weight: bold;
+      color: #1f2a44;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .profile-top, .sections {
+        grid-template-columns: 1fr;
+      }
+
+      .avatar-box {
+        min-height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Detaljan profil čuvara</div>
+  </div>
+
+  <div class="page">
+    <div class="profile-card">
+
+      <div class="profile-top">
+        <div class="avatar-box">J</div>
+
+        <div>
+          <div class="name-row">
+            <div class="name">Jelena Petrović</div>
+            <div class="rating">★ 5.0</div>
+          </div>
+
+          <div class="meta">Voždovac • 1800 RSD / dan</div>
+          <div class="meta">Dostupna svakog dana</div>
+          <div class="meta">6 godina iskustva u čuvanju pasa</div>
+
+          <div class="bio">
+            Dugogodišnje iskustvo sa psima različitih rasa i uzrasta. Posebno iskustvo ima u radu sa starijim psima, psima kojima je potrebna terapija i dodatna nega tokom čuvanja. Vlasnicima redovno šalje obaveštenja i vodi dnevnik aktivnosti.
+          </div>
+
+          <div class="tags">
+            <span class="tag">Stariji psi</span>
+            <span class="tag">Terapija</span>
+            <span class="tag">Posebna nega</span>
+            <span class="tag">Veliki psi</span>
+            <span class="tag">Dnevnik aktivnosti</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary-btn" type="button">Pošalji zahtev</button>
+            <button class="btn secondary-btn" type="button">Nazad na listu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sections">
+        <div class="section-card">
+          <h2>Detalji o uslugama</h2>
+          <div class="item"><strong>Vrsta usluge:</strong> Dnevno i višednevno čuvanje</div>
+          <div class="item"><strong>Lokacija čuvanja:</strong> Kod čuvara</div>
+          <div class="item"><strong>Dostupnost:</strong> Radni dani i vikend</div>
+          <div class="item"><strong>Šetnje:</strong> 3 puta dnevno</div>
+          <div class="item"><strong>Hranjenje:</strong> Prema instrukcijama vlasnika</div>
+          <div class="item"><strong>Obaveštenja:</strong> Nakon svake aktivnosti</div>
+        </div>
+
+        <div class="section-card">
+          <h2>Ocene i komentari</h2>
+
+          <div class="review">
+            <div class="review-title">Milica R. — ★ 5</div>
+            Veoma pažljiva i odgovorna. Redovno sam dobijala informacije o svom psu.
+          </div>
+
+          <div class="review">
+            <div class="review-title">Ivan S. — ★ 5</div>
+            Odlično iskustvo, posebno mi je značilo što ima iskustva sa terapijom.
+          </div>
+
+          <div class="review">
+            <div class="review-title">Sara T. — ★ 4.9</div>
+            Moj pas se brzo privikao, a komunikacija je bila sjajna tokom celog čuvanja.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>

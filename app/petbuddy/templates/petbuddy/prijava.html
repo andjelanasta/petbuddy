@@ -1,0 +1,33 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ prijava.html — forma za prijavu email adresom i lozinkom (SSU 5.1.2).
+{% endcomment %}
+{% block naslov %}Prijava — PetBuddy{% endblock %}
+{% block body_klasa %}pb-auth{% endblock %}
+{% block navigacija %}{% endblock %}
+{% block podnozje %}{% endblock %}
+{% block sadrzaj %}
+<div class="d-flex justify-content-center align-items-center" style="min-height:80vh">
+  <div class="pb-auth-card">
+    <div class="pb-logo">🐾 PetBuddy</div>
+    <p class="pb-subtitle text-center mb-4">Dobrodošli nazad</p>
+    <h4 class="text-center mb-4">Prijava</h4>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Korisničko ime</label>
+        {{ form.username }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Lozinka</label>
+        {{ form.password }}
+      </div>
+      <button type="submit" class="btn btn-pb w-100 py-2">Prijavi se</button>
+    </form>
+    <p class="text-center mt-3 mb-0 pb-subtitle">
+      Nemate nalog? <a href="{% url 'registracija' %}">Registrujte se</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

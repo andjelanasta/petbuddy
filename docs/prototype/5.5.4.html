@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Pregled dnevnika aktivnosti psa</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+      padding: 24px;
+    }
+
+    h1, h2 {
+      margin-top: 0;
+      color: #2f6fed;
+    }
+
+    .subtitle {
+      color: #5d6b8a;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .dog-box {
+      border: 1px solid #dbe7ff;
+      border-radius: 14px;
+      background: #f8fbff;
+      padding: 16px;
+    }
+
+    .avatar {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #dfeaff, #bdd3ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #2f6fed;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    .dog-name {
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-size: 14px;
+      color: #5d6b8a;
+      margin-bottom: 6px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      border: 1px solid #dbe7ff;
+      background: #fbfdff;
+      border-radius: 14px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .timeline-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .activity-type {
+      font-size: 16px;
+      font-weight: bold;
+      color: #1f2a44;
+    }
+
+    .activity-badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #eef4ff;
+      color: #2f6fed;
+    }
+
+    .activity-time {
+      font-size: 13px;
+      color: #5d6b8a;
+      margin-bottom: 8px;
+    }
+
+    .activity-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #364563;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .filter-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #dbe7ff;
+      background: #f7faff;
+      color: #48608c;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Dnevnik aktivnosti</div>
+  </div>
+
+  <div class="page">
+    <div class="layout">
+
+      <div class="card">
+        <h2>Pas na čuvanju</h2>
+        <div class="subtitle">
+          Vlasnik pregleda dnevnik aktivnosti svog psa tokom aktivnog ili završenog čuvanja.
+        </div>
+
+        <div class="dog-box">
+          <div class="avatar">L</div>
+          <div class="dog-name">Lena</div>
+          <div class="meta">Vlasnik: Milica R.</div>
+          <div class="meta">Čuvar: Jelena Petrović</div>
+          <div class="meta">Period čuvanja: 20.04.2026. – 23.04.2026.</div>
+        </div>
+
+        <div class="note">
+          Ovaj deo prikazuje osnovne informacije o psu i čuvanju za koje vlasnik pregleda dnevnik aktivnosti.
+        </div>
+      </div>
+
+      <div class="card">
+        <h1>Pregled dnevnika aktivnosti psa</h1>
+        <div class="subtitle">
+          Prototip za 5.5.4 — vlasnik ima uvid u sve zabeležene aktivnosti tokom čuvanja psa.
+        </div>
+
+        <div class="filters">
+          <span class="filter-pill">Sve aktivnosti</span>
+          <span class="filter-pill">Šetnja</span>
+          <span class="filter-pill">Hranjenje</span>
+          <span class="filter-pill">Stanje psa</span>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <div class="activity-type">Šetnja</div>
+              <div class="activity-badge">21.04.2026. • 09:00</div>
+            </div>
+            <div class="activity-time">Čuvar: Jelena Petrović</div>
+            <div class="activity-text">
+              Šetnja je trajala oko 35 minuta. Lena je bila raspoložena i mirna, bez problema tokom izlaska.
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <div class="activity-type">Hranjenje</div>
+              <div class="activity-badge">21.04.2026. • 12:30</div>
+            </div>
+            <div class="activity-time">Čuvar: Jelena Petrović</div>
+            <div class="activity-text">
+              Pas je uredno pojeo obrok prema instrukcijama vlasnika. Nije bilo negativnih reakcija.
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-top">
+              <div class="activity-type">Stanje psa</div>
+              <div class="activity-badge">21.04.2026. • 18:00</div>
+            </div>
+            <div class="activity-time">Čuvar: Jelena Petrović</div>
+            <div class="activity-text">
+              Lena je bila mirna tokom popodneva, odmorila se nakon šetnje i uredno primila terapiju.
+            </div>
+          </div>
+        </div>
+
+        <div class="note">
+          Dnevnik aktivnosti se ažurira nakon svakog novog unosa aktivnosti i omogućava vlasniku potpun uvid u tok čuvanja.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
+

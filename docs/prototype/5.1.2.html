@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PetBuddy - Prijava i odjava</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f4f8ff, #e8f0ff);
+      color: #1f2a44;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .wrapper {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 12px 35px rgba(31, 42, 68, 0.15);
+      padding: 32px;
+    }
+    .logo {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 700;
+      color: #2f6fed;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      margin: 0 0 24px;
+      color: #5d6b8a;
+      font-size: 14px;
+    }
+    h1 {
+      margin: 0 0 20px;
+      text-align: center;
+      font-size: 24px;
+    }
+    h2 {
+      margin: 0 0 16px;
+      text-align: center;
+      font-size: 22px;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cfd8ea;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    input:focus {
+      border-color: #2f6fed;
+      box-shadow: 0 0 0 3px rgba(47, 111, 237, 0.12);
+    }
+    .note {
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      color: #48608c;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin: 18px 0;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #2f6fed;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+    .footer-link {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 14px;
+      color: #5d6b8a;
+    }
+    .footer-link a {
+      color: #2f6fed;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .required {
+      color: #d94b4b;
+    }
+    .logout-box {
+      max-width: 360px;
+      margin: 24px auto 0;
+      border: 1px solid #dbe7ff;
+      border-radius: 14px;
+      padding: 20px;
+      background: #fbfdff;
+      text-align: center;
+    }
+    .logout-text {
+      margin: 0 0 18px;
+      color: #40516f;
+      line-height: 1.5;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-secondary {
+      background: #edf3ff;
+      color: #2f6fed;
+      border: 1px solid #cfdcff;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrapper">
+    <section class="card">
+      <div class="logo">PetBuddy</div>
+      <p class="subtitle">Prototip forme za prijavu korisnika</p>
+      <h1>Prijava</h1>
+
+      <form>
+        <div class="field">
+          <label for="email">Email adresa <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="primer@email.com" />
+        </div>
+
+        <div class="field">
+          <label for="password">Lozinka <span class="required">*</span></label>
+          <input type="password" id="password" name="password" placeholder="Unesite lozinku" />
+        </div>
+
+        <div class="note">
+          Napomena: U stvarnoj aplikaciji sistem bi proveravao tačnost email adrese i lozinke,
+          kao i da li je korisnički nalog aktivan.
+        </div>
+
+        <button class="btn" type="submit">Prijavi se</button>
+      </form>
+
+      <div class="footer-link">
+        Nemaš nalog? <a href="#">Registruj se</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="logo">PetBuddy</div>
+      <p class="subtitle">Prototip potvrde za odjavu korisnika</p>
+      <h2>Odjava</h2>
+
+      <div class="logout-box">
+        <p class="logout-text">Da li ste sigurni da želite da se odjavite sa sistema?</p>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button">Otkaži</button>
+          <button class="btn" type="button">Odjavi se</button>
+        </div>
+      </div>
+
+      <div class="note">
+        Napomena: Nakon potvrde odjave sistem prekida aktivnu sesiju i vraća korisnika
+        na početnu ili login stranicu.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

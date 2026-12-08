@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Profil korisnika</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .nav {
+      font-size: 14px;
+    }
+
+    .page-title {
+      text-align: center;
+      margin: 30px 0 10px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #5d6b8a;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      padding: 28px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #2f6fed;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #cfd8ea;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .checkbox-group {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .checkbox-item input {
+      width: auto;
+      margin: 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .save-btn {
+      background: #2f6fed;
+      color: white;
+    }
+
+    .cancel-btn {
+      background: #d9deea;
+      color: #1f2a44;
+    }
+
+    .note {
+      margin-top: 14px;
+      padding: 12px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #48608c;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div class="nav">Moj profil</div>
+  </div>
+
+  <h1 class="page-title">Kreiranje i izmena korisničkog profila</h1>
+  <p class="subtitle">Prototip za 5.1.3 — prikazane su dve varijante forme: vlasnik psa i čuvar pasa</p>
+
+  <div class="container">
+
+    <!-- PROFIL VLASNIKA -->
+    <div class="card">
+      <h2>Profil vlasnika psa</h2>
+
+      <div class="field">
+        <label for="owner-name">Ime i prezime</label>
+        <input type="text" id="owner-name" placeholder="Unesite ime i prezime">
+      </div>
+
+      <div class="field">
+        <label for="owner-email">Email</label>
+        <input type="email" id="owner-email" placeholder="Unesite email adresu">
+      </div>
+
+      <div class="field">
+        <label for="owner-phone">Telefon</label>
+        <input type="text" id="owner-phone" placeholder="Unesite broj telefona">
+      </div>
+
+      <div class="field">
+        <label for="owner-location">Lokacija</label>
+        <input type="text" id="owner-location" placeholder="Unesite lokaciju">
+      </div>
+
+      <div class="field">
+        <label for="owner-description">Opis</label>
+        <textarea id="owner-description" placeholder="Unesite kratak opis profila"></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn cancel-btn" type="button">Otkaži</button>
+        <button class="btn save-btn" type="button">Sačuvaj izmene</button>
+      </div>
+
+      <div class="note">
+        Ova forma predstavlja profil korisnika koji je vlasnik psa.
+      </div>
+    </div>
+
+    <!-- PROFIL CUVARA -->
+    <div class="card">
+      <h2>Profil čuvara pasa</h2>
+
+      <div class="field">
+        <label for="sitter-name">Ime i prezime</label>
+        <input type="text" id="sitter-name" placeholder="Unesite ime i prezime">
+      </div>
+
+      <div class="field">
+        <label for="sitter-email">Email</label>
+        <input type="email" id="sitter-email" placeholder="Unesite email adresu">
+      </div>
+
+      <div class="field">
+        <label for="sitter-phone">Telefon</label>
+        <input type="text" id="sitter-phone" placeholder="Unesite broj telefona">
+      </div>
+
+      <div class="field">
+        <label for="sitter-location">Lokacija</label>
+        <input type="text" id="sitter-location" placeholder="Unesite lokaciju">
+      </div>
+
+      <div class="field">
+        <label for="sitter-description">Opis</label>
+        <textarea id="sitter-description" placeholder="Unesite kratak opis profila"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="sitter-experience">Iskustvo</label>
+        <textarea id="sitter-experience" placeholder="Opišite iskustvo u čuvanju pasa"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="sitter-price">Cena po danu</label>
+        <input type="text" id="sitter-price" placeholder="Npr. 1500 RSD">
+      </div>
+
+      <div class="field">
+        <label for="sitter-availability">Dostupnost</label>
+        <select id="sitter-availability">
+          <option>Izaberite dostupnost</option>
+          <option>Dostupan radnim danima</option>
+          <option>Dostupan vikendom</option>
+          <option>Dostupan svakog dana</option>
+          <option>Trenutno nije dostupan</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Posebne potrebe pasa</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox"> Stariji psi</label>
+          <label class="checkbox-item"><input type="checkbox"> Terapija</label>
+          <label class="checkbox-item"><input type="checkbox"> Specijalna ishrana</label>
+          <label class="checkbox-item"><input type="checkbox"> Ponašajni problemi</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn cancel-btn" type="button">Otkaži</button>
+        <button class="btn save-btn" type="button">Sačuvaj izmene</button>
+      </div>
+
+      <div class="note">
+        Ova forma predstavlja profil korisnika koji je čuvar pasa i zato sadrži dodatna polja.
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

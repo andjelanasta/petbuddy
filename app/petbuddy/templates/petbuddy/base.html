@@ -1,0 +1,98 @@
+{% comment %}
+=============================================================================
+ PetBuddy — SI3PSI, Tim A² Autor: Đorđević Anastasija, 2021/0586
+ base.html — osnovni šablon: uvozi Bootstrap i jQuery, definiše navigaciju
+             prilagođenu ulozi korisnika (5.1.4) i mesto za sistemske poruke.
+=============================================================================
+{% endcomment %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block naslov %}PetBuddy{% endblock %}</title>
+  <!-- Bootstrap 5 (frontend biblioteka) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Sopstveni stil usklađen sa prototipom -->
+  <link href="{% static 'petbuddy/css/petbuddy.css' %}" rel="stylesheet">
+</head>
+<body class="{% block body_klasa %}{% endblock %}">
+
+{% block navigacija %}
+<nav class="navbar navbar-expand-lg pb-nav">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'pocetna' %}">🐾 PetBuddy</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#glavniMeni" aria-controls="glavniMeni" aria-expanded="false">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="glavniMeni">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'cuvari' %}">Čuvari</a></li>
+        {% if user.is_authenticated %}
+          {% if korisnik.je_vlasnik %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'psi_lista' %}">Moji psi</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'zahtevi_poslati' %}">Poslati zahtevi</a></li>
+          {% elif korisnik.je_cuvar %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'zahtevi_primljeni' %}">Primljeni zahtevi</a></li>
+          {% endif %}
+        {% endif %}
+      </ul>
+      <ul class="navbar-nav">
+        {% if user.is_authenticated %}
+          <li class="nav-item position-relative">
+            <a class="nav-link" href="{% url 'notifikacije' %}">
+              🔔
+              {% if broj_notifikacija %}<span class="notif-dot">{{ broj_notifikacija }}</span>{% endif %}
+            </a>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'kontrolna_tabla' %}">Kontrolna tabla</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              {{ korisnik.pun_naziv|default:user.username }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'profil' %}">Moj profil</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="{% url 'odjava' %}">Odjava</a></li>
+            </ul>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'prijava' %}">Prijava</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold" href="{% url 'registracija' %}">Registracija</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+{% endblock %}
+
+<main class="container my-4">
+  {% if messages %}
+    {% for poruka in messages %}
+      <div class="alert alert-{{ poruka.tags }} alert-dismissible fade show" role="alert">
+        {{ poruka }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  {% block sadrzaj %}{% endblock %}
+</main>
+
+{% block podnozje %}
+<footer class="pb-footer text-center">
+  <div class="container">
+    PetBuddy © {% now "Y" %} — SI3PSI, Tim A² · Elektrotehnički fakultet u Beogradu
+  </div>
+</footer>
+{% endblock %}
+
+<!-- jQuery (za AJAX) i Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'petbuddy/js/petbuddy.js' %}"></script>
+{% block skripte %}{% endblock %}
+</body>
+</html>

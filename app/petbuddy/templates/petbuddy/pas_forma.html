@@ -1,0 +1,27 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ pas_forma.html — unos (5.2.1) i izmena (5.2.2) podataka o psu.
+{% endcomment %}
+{% block naslov %}{% if novi %}Novi pas{% else %}Izmena psa{% endif %} — PetBuddy{% endblock %}
+{% block sadrzaj %}
+<div class="row justify-content-center"><div class="col-lg-7">
+  <h2 class="pb-title mb-4">{% if novi %}Dodavanje novog psa{% else %}Izmena podataka o psu{% endif %}</h2>
+  <div class="pb-card card"><div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for polje in form %}
+        <div class="mb-3">
+          <label class="form-label fw-semibold">{{ polje.label }}</label>
+          {{ polje }}
+          {% for e in polje.errors %}<div class="text-danger small mt-1">{{ e }}</div>{% endfor %}
+        </div>
+      {% endfor %}
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-pb px-4">{% if novi %}Dodaj{% else %}Sačuvaj{% endif %}</button>
+        <a href="{% url 'psi_lista' %}" class="btn btn-pb-outline">Otkaži</a>
+      </div>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}

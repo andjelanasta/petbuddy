@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetBuddy - Tipovi korisnika</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f8ff;
+      color: #1f2a44;
+    }
+
+    .header {
+      background: #2f6fed;
+      color: white;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    .page-title {
+      text-align: center;
+      margin: 30px 0 10px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #5d6b8a;
+      margin-bottom: 30px;
+      padding: 0 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1300px;
+      margin: 0 auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 18px 22px;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .owner .card-header { background: #3f7cff; }
+    .sitter .card-header { background: #00a884; }
+    .moderator .card-header { background: #f39c12; }
+    .admin .card-header { background: #d94b4b; }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #5d6b8a;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .menu {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px 0;
+    }
+
+    .menu li {
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      background: #f8fbff;
+      font-size: 14px;
+    }
+
+    .note {
+      padding: 12px 14px;
+      background: #f7faff;
+      border: 1px solid #dbe7ff;
+      border-radius: 10px;
+      font-size: 13px;
+      color: #48608c;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">PetBuddy</div>
+    <div>Početni ekrani prema tipu korisnika</div>
+  </div>
+
+  <h1 class="page-title">5.1.4 Razlikovanje tipova korisnika</h1>
+  <p class="subtitle">
+    Prototip prikazuje kako sistem, nakon prijave, prikazuje različite menije i funkcionalnosti
+    u zavisnosti od uloge korisnika.
+  </p>
+
+  <div class="container">
+
+    <div class="card owner">
+      <div class="card-header">Vlasnik psa</div>
+      <div class="card-body">
+        <div class="section-title">Dostupne opcije</div>
+        <ul class="menu">
+          <li>Početna</li>
+          <li>Moj profil</li>
+          <li>Moji psi</li>
+          <li>Pretraga čuvara</li>
+          <li>Zahtevi za čuvanje</li>
+          <li>Dnevnik aktivnosti</li>
+          <li>Ocene i komentari</li>
+          <li>Odjava</li>
+        </ul>
+        <div class="note">
+          Vlasnik može da upravlja svojim profilom i psima, da pretražuje čuvare,
+          šalje zahteve i prati aktivnosti svog psa.
+        </div>
+      </div>
+    </div>
+
+    <div class="card sitter">
+      <div class="card-header">Čuvar pasa</div>
+      <div class="card-body">
+        <div class="section-title">Dostupne opcije</div>
+        <ul class="menu">
+          <li>Početna</li>
+          <li>Moj profil</li>
+          <li>Primljeni zahtevi</li>
+          <li>Aktivna čuvanja</li>
+          <li>Unos aktivnosti</li>
+          <li>Odjava</li>
+        </ul>
+        <div class="note">
+          Čuvar može da uređuje svoj profil, prima zahteve za čuvanje,
+          prihvata ili odbija zahteve i vodi dnevnik aktivnosti psa.
+        </div>
+      </div>
+    </div>
+
+    <div class="card moderator">
+      <div class="card-header">Moderator</div>
+      <div class="card-body">
+        <div class="section-title">Dostupne opcije</div>
+        <ul class="menu">
+          <li>Početna</li>
+          <li>Pregled prijava</li>
+          <li>Uklanjanje sadržaja</li>
+          <li>Odjava</li>
+        </ul>
+        <div class="note">
+          Moderator ima pristup prijavljenom sadržaju i može da uklanja
+          neprimerene komentare i reaguje na prijave korisnika.
+        </div>
+      </div>
+    </div>
+
+    <div class="card admin">
+      <div class="card-header">Administrator</div>
+      <div class="card-body">
+        <div class="section-title">Dostupne opcije</div>
+        <ul class="menu">
+          <li>Početna</li>
+          <li>Upravljanje korisnicima</li>
+          <li>Blokiranje / brisanje korisnika</li>
+          <li>Nadzor sistema</li>
+          <li>Odjava</li>
+        </ul>
+        <div class="note">
+          Administrator ima najviši nivo pristupa i zadužen je za upravljanje
+          korisnicima i nadzor sistema.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

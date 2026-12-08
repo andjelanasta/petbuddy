@@ -1,0 +1,41 @@
+{% extends 'petbuddy/base.html' %}
+{% comment %}
+ PetBuddy — Tim A² | Autor: Nastasijević Anđela, 2021/0599
+ zahtevi_primljeni.html — čuvarov pregled primljenih zahteva (SSU 5.4.2) sa
+ AJAX prihvatanjem/odbijanjem (SSU 5.4.3).
+{% endcomment %}
+{% block naslov %}Primljeni zahtevi — PetBuddy{% endblock %}
+{% block sadrzaj %}
+<h2 class="pb-title mb-4">Primljeni zahtevi</h2>
+<div class="row g-3">
+  {% for z in zahtevi %}
+  <div class="col-12" data-zahtev="{{ z.zahtev_id }}">
+    <div class="pb-card card"><div class="card-body">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h6 class="mb-1">{{ z.vlasnik.pun_naziv }} · pas <strong>{{ z.pas.ime }}</strong>
+            {% if z.pas.rasa %}<span class="pb-subtitle">({{ z.pas.rasa }})</span>{% endif %}
+          </h6>
+          <p class="mb-1 small">📅 {{ z.datum_od|date:"d.m.Y." }} – {{ z.datum_do|date:"d.m.Y." }}
+             <span class="pb-subtitle">· {{ z.broj_dana }} dan(a)</span></p>
+          {% if z.pas.posebne_potrebe %}<p class="small mb-1"><strong>Posebne potrebe:</strong> {{ z.pas.posebne_potrebe }}</p>{% endif %}
+          {% if z.napomena %}<p class="small pb-subtitle mb-0">„{{ z.napomena }}“</p>{% endif %}
+        </div>
+        <div class="col-md-4 text-md-end akcije-zahteva mt-3 mt-md-0">
+          {% if z.status == 'na_cekanju' %}
+            <button class="btn btn-pb btn-sm dugme-obrada" data-odluka="prihvati">Prihvati</button>
+            <button class="btn btn-outline-danger btn-sm dugme-obrada" data-odluka="odbij">Odbij</button>
+          {% else %}
+            <span class="pb-badge badge-status-{{ z.status }}">{{ z.get_status_display }}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div></div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="pb-card card"><div class="card-body text-center py-5">
+    <div class="fs-1">📭</div><p class="pb-subtitle mb-0">Trenutno nemate primljenih zahteva.</p>
+  </div></div></div>
+  {% endfor %}
+</div>
+{% endblock %}
